@@ -677,12 +677,22 @@
 
               const divItem = document.createElement('div');
               divItem.className = 'item-delete';
-              divItem.innerHTML = `
-                <span class="item-delete-titulo">- ${nomeItem}</span>
-                <button class="btn-deletar-item" data-id="${idDoDocumento}" data-colecao="${colecaoAlvo}">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
-              `;
+
+              const spanTitulo = document.createElement('span');
+              spanTitulo.className = 'item-delete-titulo';
+              spanTitulo.textContent = `- ${nomeItem}`;
+
+              const btnDeletar = document.createElement('button');
+              btnDeletar.className = 'btn-deletar-item';
+              btnDeletar.setAttribute('data-id', idDoDocumento);
+              btnDeletar.setAttribute('data-colecao', colecaoAlvo);
+
+              const iconeLixeira = document.createElement('i');
+              iconeLixeira.className = 'fa-solid fa-trash';
+              btnDeletar.appendChild(iconeLixeira);
+
+              divItem.appendChild(spanTitulo);
+              divItem.appendChild(btnDeletar);
               listaExclusao.appendChild(divItem);
             });
 
